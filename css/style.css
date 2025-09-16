@@ -1,8 +1,18 @@
 /********** Template CSS **********/
 :root {
-    --primary: #FE5D37;
-    --light: #FFF5F3;
-    --dark: #103741;
+    /* MAAAKS Academic Park Color Palette */
+    --primary: #E53E3E;        /* Academic Red - main brand color */
+    --secondary: #38A169;      /* Academic Green - growth and learning */
+    --accent: #D69E2E;         /* Academic Gold/Yellow - achievement */
+    --purple: #805AD5;         /* Academic Purple - creativity and wisdom */
+    --light: #F7FAFC;          /* Clean White/Light Gray - purity and clarity */
+    --light-accent: #FFF5F5;   /* Very light red tint for backgrounds */
+    --dark: #2D3748;           /* Academic Dark Gray - professionalism */
+    --text-dark: #1A202C;      /* Darker text for readability */
+    --text-light: #718096;     /* Light text for secondary content */
+    --success: #38A169;        /* Success states */
+    --warning: #D69E2E;        /* Warning states */
+    --info: #3182CE;           /* Information states */
 }
 
 .back-to-top {
@@ -33,10 +43,45 @@
 .btn {
     font-weight: 500;
     transition: .5s;
+    border-radius: 25px;
 }
 
 .btn.btn-primary {
     color: #FFFFFF;
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn.btn-primary:hover {
+    background-color: var(--purple);
+    border-color: var(--purple);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(229, 62, 62, 0.3);
+}
+
+.btn.btn-secondary {
+    color: #FFFFFF;
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.btn.btn-secondary:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(56, 161, 105, 0.3);
+}
+
+.btn.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+    background-color: transparent;
+}
+
+.btn.btn-outline-primary:hover {
+    color: #FFFFFF;
+    background-color: var(--primary);
+    border-color: var(--primary);
 }
 
 .btn-square {
@@ -98,16 +143,51 @@ h6,
 
 
 /*** Navbar ***/
+.navbar {
+    background: linear-gradient(135deg, var(--light) 0%, rgba(247, 250, 252, 0.95) 100%);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(45, 55, 72, 0.1);
+}
+
 .navbar .navbar-nav .nav-link {
     padding: 30px 15px;
-    color: var(--dark);
+    color: var(--text-dark);
     font-weight: 500;
     outline: none;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.navbar .navbar-nav .nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+    border-radius: 2px;
 }
 
 .navbar .navbar-nav .nav-link:hover,
 .navbar .navbar-nav .nav-link.active {
     color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.navbar .navbar-nav .nav-link:hover::before,
+.navbar .navbar-nav .nav-link.active::before {
+    width: 30px;
+}
+
+.navbar-brand {
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
 }
 
 .navbar.sticky-top {
@@ -259,6 +339,7 @@ h6,
     display: flex;
     align-items: center;
     justify-content: center;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
 }
 
 .facility-item .facility-icon::before {
@@ -268,9 +349,10 @@ h6,
     height: 100%;
     top: 0;
     left: 0;
-    background: rgba(255, 255, 255, .9);
+    background: var(--light);
     transition: .5s;
     z-index: 1;
+    border-radius: 100px;
 }
 
 .facility-item .facility-icon span {
@@ -281,16 +363,20 @@ h6,
     top: 0;
     left: 0;
     border-radius: 50%;
+    background: var(--accent);
 }
 
 .facility-item .facility-icon span:last-child {
     left: auto;
     right: 0;
+    background: var(--purple);
 }
 
 .facility-item .facility-icon i {
     position: relative;
     z-index: 2;
+    color: var(--primary);
+    font-size: 2.5rem;
 }
 
 .facility-item .facility-text {
@@ -302,6 +388,7 @@ h6,
     text-align: center;
     justify-content: center;
     flex-direction: column;
+    background: linear-gradient(135deg, var(--light-accent), var(--light));
 }
 
 .facility-item .facility-text::before {
@@ -311,9 +398,10 @@ h6,
     height: 100%;
     top: 0;
     left: 0;
-    background: rgba(255, 255, 255, .9);
+    background: var(--light);
     transition: .5s;
     z-index: 1;
+    border-radius: 100%;
 }
 
 .facility-item .facility-text * {
@@ -321,16 +409,24 @@ h6,
     z-index: 2;
 }
 
-.facility-item:hover .facility-icon::before,
-.facility-item:hover .facility-text::before {
+.facility-item:hover .facility-icon::before {
     background: transparent;
+}
+
+.facility-item:hover .facility-text::before {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
 }
 
 .facility-item * {
     transition: .5s;
 }
 
-.facility-item:hover * {
+.facility-item:hover .facility-icon i {
+    color: #FFFFFF !important;
+    transform: scale(1.1);
+}
+
+.facility-item:hover .facility-text * {
     color: #FFFFFF !important;
 }
 
@@ -500,4 +596,148 @@ h6,
     margin-right: 0;
     padding-right: 0;
     border-right: none;
+}
+
+/*** Academic Theme Enhancements ***/
+/* Section Backgrounds */
+.bg-primary-gradient {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+.bg-light-gradient {
+    background: linear-gradient(135deg, var(--light), var(--light-accent));
+}
+
+.bg-academic-pattern {
+    background: var(--light);
+    background-image: 
+        radial-gradient(circle at 20% 20%, rgba(229, 62, 62, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 80% 80%, rgba(56, 161, 105, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 40% 60%, rgba(214, 158, 46, 0.1) 0%, transparent 20%);
+}
+
+/* Cards and Content Areas */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(45, 55, 72, 0.1);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(45, 55, 72, 0.15);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+/* Academic Section Headers */
+.section-header {
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.section-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 2px;
+}
+
+/* Academic Icons */
+.academic-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.academic-icon:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 8px 25px rgba(229, 62, 62, 0.3);
+}
+
+/* Alert and Information Boxes */
+.alert-academic {
+    border: none;
+    border-left: 4px solid var(--primary);
+    background: linear-gradient(135deg, var(--light-accent), var(--light));
+    color: var(--text-dark);
+    border-radius: 8px;
+}
+
+.alert-success-academic {
+    border-left-color: var(--secondary);
+    background: linear-gradient(135deg, rgba(56, 161, 105, 0.1), var(--light));
+}
+
+.alert-warning-academic {
+    border-left-color: var(--accent);
+    background: linear-gradient(135deg, rgba(214, 158, 46, 0.1), var(--light));
+}
+
+/* Academic Badge Styles */
+.badge-academic {
+    background: linear-gradient(135deg, var(--primary), var(--purple));
+    color: white;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-weight: 500;
+}
+
+.badge-success-academic {
+    background: linear-gradient(135deg, var(--secondary), var(--accent));
+}
+
+/* Enhanced Form Styles */
+.form-control {
+    border: 2px solid rgba(45, 55, 72, 0.1);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    padding: 12px 16px;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(229, 62, 62, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Academic Progress Bars */
+.progress {
+    border-radius: 20px;
+    overflow: hidden;
+    height: 10px;
+    background: var(--light);
+}
+
+.progress-bar {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    transition: width 0.6s ease;
+}
+
+.progress-bar-success {
+    background: linear-gradient(135deg, var(--secondary), var(--accent));
+}
+
+.progress-bar-warning {
+    background: linear-gradient(135deg, var(--accent), var(--purple));
 }
